@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elementary A Solo Dance - Final (614F) - Qualifier Scores</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --accent: #2563eb;
+    --accent-soft: #e8efff;
+    --qual: #047857;
+    --border: #d8dee9;
+    --row-alt: #f9fafb;
+    --judge1: #eef4ff;
+    --judge2: #fff5ec;
+    --judge3: #eefbf3;
+    --final: #f3f0ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #fff;
+    padding: 36px 24px 28px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.7rem; }
+  header p { margin: 0; opacity: .9; font-size: 1rem; }
+  .meta { margin-top: 12px; font-size: .85rem; opacity: .85; }
+  .container { max-width: 1240px; margin: 0 auto; padding: 24px 16px 60px; }
+  .note {
+    background: var(--accent-soft);
+    border: 1px solid #cdddff;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: .88rem;
+    color: #1e3a8a;
+    margin: 18px 0;
+  }
+  .note b { color: var(--qual); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin: 22px 0;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  }
+  .card-head { padding: 14px 20px; border-bottom: 1px solid var(--border); }
+  .card-head h2 { margin: 0 0 3px; font-size: 1.15rem; }
+  .card-head .sub { font-size: .82rem; color: var(--muted); }
+  .links { margin-top: 8px; font-size: .8rem; }
+  .links a {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid #cdddff;
+    border-radius: 6px;
+    padding: 3px 10px;
+    margin-right: 8px;
+    font-weight: 600;
+  }
+  .links a:hover { background: var(--accent); color: #fff; }
+  .links button.expand {
+    font: inherit;
+    cursor: pointer;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid #cdddff;
+    border-radius: 6px;
+    padding: 3px 10px;
+    margin-right: 8px;
+    font-weight: 600;
+  }
+  .links button.expand:hover { background: var(--accent); color: #fff; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .85rem; min-width: 880px; }
+  th, td { padding: 7px 8px; text-align: center; border: 1px solid var(--border); white-space: nowrap; }
+  th { background: #f1f5f9; font-size: .72rem; text-transform: uppercase; letter-spacing: .03em; color: #374151; }
+  td.skater { text-align: left; font-weight: 600; white-space: nowrap; }
+  td.place { font-weight: 700; color: var(--qual); white-space: nowrap; }
+  .j1 { background: var(--judge1); }
+  .j2 { background: var(--judge2); }
+  .j3 { background: var(--judge3); }
+  .fin { background: var(--final); }
+  .jname { font-size: .72rem; font-weight: 600; color: #374151; }
+  .sum { font-weight: 700; }
+  .ord { font-weight: 700; color: var(--accent); }
+  tbody tr:hover td { filter: brightness(0.97); }
+  .legend { font-size: .78rem; color: var(--muted); padding: 10px 20px 14px; }
+  .legend b { color: var(--ink); }
+  footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 20px; }
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, .85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 24px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-inner {
+    background: #fff;
+    border-radius: 12px;
+    max-width: 96vw;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,.4);
+  }
+  .lightbox-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+  .lightbox-bar .title { font-weight: 600; font-size: .9rem; color: var(--ink); }
+  .lightbox-bar .actions a { text-decoration: none; color: var(--accent); font-size: .82rem; margin-right: 12px; }
+  .lightbox-close {
+    border: none;
+    background: #ef4444;
+    color: #fff;
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    font-size: 1rem;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .lightbox-close:hover { background: #dc2626; }
+  .lightbox-img-wrap { overflow: auto; padding: 10px; }
+  .lightbox-img-wrap img { display: block; max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Elementary A Solo Dance &mdash; Final (614F)</h1>
+  <p>2025&ndash;2026 USA Roller Sports Regional Championships &mdash; Qualifier Score Sheets</p>
+  <div class="meta">Req 1: Bounce Boogie (100) &middot; Req 2: Luna Blues (88) &middot; Req 3: Fiesta Tango Modified (100)</div>
+</header>
+
+<div class="container">
+
+  <div class="note">
+    Showing detailed judge scores for <b>qualifiers only</b> (skaters with <b>Q</b> in the Place column).
+    <b>BB</b> = Bounce Boogie, <b>LB</b> = Luna Blues, <b>FT</b> = Fiesta Tango (Modified), <b>Sum</b> = judge total,
+    <b>Ord</b> = judge ordinal, <b>MO</b> = Majority Ordinal, <b>TMO</b> = Total Majority Ordinal (tiebreak),
+    <b>SO</b> = skate-off. Eastern, Northeast and Northwest regions had no 614F event.
+  </div>
+
+  <!-- SouthWest -->
+  <div class="card">
+    <div class="card-head">
+      <h2>SouthWest Regional Championships (26-229)</h2>
+      <div class="sub">Cal Skate - Chico, CA &middot; Jun 24, 2026</div>
+      <div class="links">
+        <a href="http://www.skating.styma.org/2025-2026/2026SouthWestRegionalChampionshipsMeetSummary/614F.htm" target="_blank" rel="noopener">Score sheet page</a>
+        <a href="http://www.skating.styma.org/2025-2026/2026SouthWestRegionalChampionshipsMeetSummary/614F.png" target="_blank" rel="noopener">Original image</a>
+      </div>
+    </div>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">Place</th><th rowspan="2">#</th><th rowspan="2">Skater</th>
+          <th colspan="5" class="j1"><span class="jname">David Jacques</span></th>
+          <th colspan="5" class="j2"><span class="jname">Paul McElhiney</span></th>
+          <th colspan="5" class="j3"><span class="jname">Debra Blee</span></th>
+          <th colspan="4" class="fin">Final</th>
+        </tr>
+        <tr>
+          <th class="j1">BB</th><th class="j1">LB</th><th class="j1">FT</th><th class="j1">Sum</th><th class="j1">Ord</th>
+          <th class="j2">BB</th><th class="j2">LB</th><th class="j2">FT</th><th class="j2">Sum</th><th class="j2">Ord</th>
+          <th class="j3">BB</th><th class="j3">LB</th><th class="j3">FT</th><th class="j3">Sum</th><th class="j3">Ord</th>
+          <th class="fin">MO</th><th class="fin">TMO</th><th class="fin">Rule</th><th class="fin">SO</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="place">1 Q</td><td>5</td><td class="skater">Kristine Padre</td>
+          <td class="j1">61</td><td class="j1">63</td><td class="j1">61</td><td class="j1 sum">185</td><td class="j1 ord">1</td>
+          <td class="j2">63</td><td class="j2">65</td><td class="j2">66</td><td class="j2 sum">194</td><td class="j2 ord">1</td>
+          <td class="j3">59</td><td class="j3">58</td><td class="j3">52</td><td class="j3 sum">169</td><td class="j3 ord">2</td>
+          <td class="fin">1</td><td class="fin">&ndash;</td><td class="fin">1</td><td class="fin">5</td>
+        </tr>
+        <tr>
+          <td class="place">2 Q</td><td>6</td><td class="skater">Seth Brescia</td>
+          <td class="j1">52</td><td class="j1">53</td><td class="j1">55</td><td class="j1 sum">160</td><td class="j1 ord">4</td>
+          <td class="j2">61</td><td class="j2">63</td><td class="j2">61</td><td class="j2 sum">185</td><td class="j2 ord">2</td>
+          <td class="j3">53</td><td class="j3">56</td><td class="j3">61</td><td class="j3 sum">170</td><td class="j3 ord">1</td>
+          <td class="fin">2</td><td class="fin">&ndash;</td><td class="fin">1</td><td class="fin">6</td>
+        </tr>
+        <tr>
+          <td class="place">3 Q</td><td>3</td><td class="skater">Mira Lameeva</td>
+          <td class="j1">58</td><td class="j1">57</td><td class="j1">60</td><td class="j1 sum">175</td><td class="j1 ord">2</td>
+          <td class="j2">60</td><td class="j2">57</td><td class="j2">62</td><td class="j2 sum">179</td><td class="j2 ord">3</td>
+          <td class="j3">51</td><td class="j3">52</td><td class="j3">53</td><td class="j3 sum">156</td><td class="j3 ord">4</td>
+          <td class="fin">3</td><td class="fin">5</td><td class="fin">2</td><td class="fin">3</td>
+        </tr>
+        <tr>
+          <td class="place">4 Q</td><td>4</td><td class="skater">Penelope Bright-Alfaro</td>
+          <td class="j1">55</td><td class="j1">60</td><td class="j1">59</td><td class="j1 sum">174</td><td class="j1 ord">3</td>
+          <td class="j2">58</td><td class="j2">56</td><td class="j2">60</td><td class="j2 sum">174</td><td class="j2 ord">4</td>
+          <td class="j3">54</td><td class="j3">60</td><td class="j3">54</td><td class="j3 sum">168</td><td class="j3 ord">3</td>
+          <td class="fin">3</td><td class="fin">6</td><td class="fin">1</td><td class="fin">3</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- North Central -->
+  <div class="card">
+    <div class="card-head">
+      <h2>North Central Regional Championship and Beginner C</h2>
+      <div class="sub">Sk8zone Skating Rink - Jefferson City, MO &middot; Jun 7, 2026</div>
+      <div class="links">
+        <a href="http://www.skating.styma.org/2025-2026/NorthCentralRegionalChampionshipandBeginnerCMeetSummary/614F.htm" target="_blank" rel="noopener">Score sheet page</a>
+        <a href="http://www.skating.styma.org/2025-2026/NorthCentralRegionalChampionshipandBeginnerCMeetSummary/614F.png" target="_blank" rel="noopener">Original image</a>
+      </div>
+    </div>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">Place</th><th rowspan="2">#</th><th rowspan="2">Skater</th>
+          <th colspan="5" class="j1"><span class="jname">Gary Callahan</span></th>
+          <th colspan="5" class="j2"><span class="jname">Rachel Dols</span></th>
+          <th colspan="5" class="j3"><span class="jname">Steve Wojtowicz</span></th>
+          <th colspan="4" class="fin">Final</th>
+        </tr>
+        <tr>
+          <th class="j1">BB</th><th class="j1">LB</th><th class="j1">FT</th><th class="j1">Sum</th><th class="j1">Ord</th>
+          <th class="j2">BB</th><th class="j2">LB</th><th class="j2">FT</th><th class="j2">Sum</th><th class="j2">Ord</th>
+          <th class="j3">BB</th><th class="j3">LB</th><th class="j3">FT</th><th class="j3">Sum</th><th class="j3">Ord</th>
+          <th class="fin">MO</th><th class="fin">TMO</th><th class="fin">Rule</th><th class="fin">SO</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="place">1 Q</td><td>111</td><td class="skater">Isabell Lee</td>
+          <td class="j1">63</td><td class="j1">60</td><td class="j1">61</td><td class="j1 sum">184</td><td class="j1 ord">1</td>
+          <td class="j2">63</td><td class="j2">59</td><td class="j2">60</td><td class="j2 sum">182</td><td class="j2 ord">1</td>
+          <td class="j3">63</td><td class="j3">61</td><td class="j3">62</td><td class="j3 sum">186</td><td class="j3 ord">1</td>
+          <td class="fin">1</td><td class="fin">&ndash;</td><td class="fin">1</td><td class="fin">1</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- South Central -->
+  <div class="card">
+    <div class="card-head">
+      <h2>South Central Regional Championship</h2>
+      <div class="sub">Skate Waco - Bellmead, TX &middot; May 25, 2026</div>
+      <div class="links">
+        <a href="http://www.skating.styma.org/2025-2026/2026SouthCentralRegionalChampionshipMeetSummary/614F.htm" target="_blank" rel="noopener">Score sheet page</a>
+        <a href="http://www.skating.styma.org/2025-2026/2026SouthCentralRegionalChampionshipMeetSummary/614F.png" target="_blank" rel="noopener">Original image</a>
+      </div>
+    </div>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">Place</th><th rowspan="2">#</th><th rowspan="2">Skater</th>
+          <th colspan="5" class="j1"><span class="jname">Patricia Bauler</span></th>
+          <th colspan="5" class="j2"><span class="jname">Brock Curtice</span></th>
+          <th colspan="5" class="j3"><span class="jname">Rachel Dols</span></th>
+          <th colspan="4" class="fin">Final</th>
+        </tr>
+        <tr>
+          <th class="j1">BB</th><th class="j1">LB</th><th class="j1">FT</th><th class="j1">Sum</th><th class="j1">Ord</th>
+          <th class="j2">BB</th><th class="j2">LB</th><th class="j2">FT</th><th class="j2">Sum</th><th class="j2">Ord</th>
+          <th class="j3">BB</th><th class="j3">LB</th><th class="j3">FT</th><th class="j3">Sum</th><th class="j3">Ord</th>
+          <th class="fin">MO</th><th class="fin">TMO</th><th class="fin">Rule</th><th class="fin">SO</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="place">1 Q</td><td>148</td><td class="skater">Matthew Pfeffer</td>
+          <td class="j1">74</td><td class="j1">71</td><td class="j1">68</td><td class="j1 sum">213</td><td class="j1 ord">1</td>
+          <td class="j2">71</td><td class="j2">70</td><td class="j2">68</td><td class="j2 sum">209</td><td class="j2 ord">1</td>
+          <td class="j3">70</td><td class="j3">72</td><td class="j3">70</td><td class="j3 sum">212</td><td class="j3 ord">1</td>
+          <td class="fin">1</td><td class="fin">&ndash;</td><td class="fin">1</td><td class="fin">1</td>
+        </tr>
+        <tr>
+          <td class="place">2 Q</td><td>149</td><td class="skater">Anayaa Sachdev</td>
+          <td class="j1">53</td><td class="j1">50</td><td class="j1">52</td><td class="j1 sum">155</td><td class="j1 ord">2</td>
+          <td class="j2">54</td><td class="j2">56</td><td class="j2">60</td><td class="j2 sum">170</td><td class="j2 ord">2</td>
+          <td class="j3">50</td><td class="j3">51</td><td class="j3">49</td><td class="j3 sum">150</td><td class="j3 ord">2</td>
+          <td class="fin">2</td><td class="fin">&ndash;</td><td class="fin">1</td><td class="fin">2</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- SE -->
+  <div class="card">
+    <div class="card-head">
+      <h2>SE Regional Championships</h2>
+      <div class="sub">Skateland USA - Greensboro, NC &middot; Jun 22, 2026</div>
+      <div class="links">
+        <a href="http://www.skating.styma.org/2025-2026/SERegionalChampionshipsMeetSummary/614F.htm" target="_blank" rel="noopener">Score sheet page</a>
+        <a href="http://www.skating.styma.org/2025-2026/SERegionalChampionshipsMeetSummary/614F.png" target="_blank" rel="noopener">Original image</a>
+      </div>
+    </div>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">Place</th><th rowspan="2">#</th><th rowspan="2">Skater</th>
+          <th colspan="5" class="j1"><span class="jname">Rick Cabral</span></th>
+          <th colspan="5" class="j2"><span class="jname">Gary Callahan</span></th>
+          <th colspan="5" class="j3"><span class="jname">Dottie Walsh</span></th>
+          <th colspan="4" class="fin">Final</th>
+        </tr>
+        <tr>
+          <th class="j1">BB</th><th class="j1">LB</th><th class="j1">FT</th><th class="j1">Sum</th><th class="j1">Ord</th>
+          <th class="j2">BB</th><th class="j2">LB</th><th class="j2">FT</th><th class="j2">Sum</th><th class="j2">Ord</th>
+          <th class="j3">BB</th><th class="j3">LB</th><th class="j3">FT</th><th class="j3">Sum</th><th class="j3">Ord</th>
+          <th class="fin">MO</th><th class="fin">TMO</th><th class="fin">Rule</th><th class="fin">SO</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="place">1 Q</td><td>144</td><td class="skater">Gretchen Dodson</td>
+          <td class="j1">60</td><td class="j1">65</td><td class="j1">62</td><td class="j1 sum">187</td><td class="j1 ord">1</td>
+          <td class="j2">65</td><td class="j2">67</td><td class="j2">64</td><td class="j2 sum">196</td><td class="j2 ord">1</td>
+          <td class="j3">61</td><td class="j3">63</td><td class="j3">62</td><td class="j3 sum">186</td><td class="j3 ord">1</td>
+          <td class="fin">1</td><td class="fin">&ndash;</td><td class="fin">1</td><td class="fin">1</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- Southern -->
+  <div class="card">
+    <div class="card-head">
+      <h2>Southern Region Championships</h2>
+      <div class="sub">Astro Family Fun Center - Orlando, FL &middot; Jun 14, 2026</div>
+      <div class="links">
+        <a href="http://www.skating.styma.org/2025-2026/2026SouthernRegionChampionshipsMeetSummary/614F.htm" target="_blank" rel="noopener">Score sheet page</a>
+        <a href="http://www.skating.styma.org/2025-2026/2026SouthernRegionChampionshipsMeetSummary/614F.png" target="_blank" rel="noopener">Original image</a>
+      </div>
+    </div>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">Place</th><th rowspan="2">#</th><th rowspan="2">Skater</th>
+          <th colspan="5" class="j1"><span class="jname">Lisa Holderbraugh</span></th>
+          <th colspan="5" class="j2"><span class="jname">Rick Cabral</span></th>
+          <th colspan="5" class="j3"><span class="jname">Al Taglang</span></th>
+          <th colspan="4" class="fin">Final</th>
+        </tr>
+        <tr>
+          <th class="j1">BB</th><th class="j1">LB</th><th class="j1">FT</th><th class="j1">Sum</th><th class="j1">Ord</th>
+          <th class="j2">BB</th><th class="j2">LB</th><th class="j2">FT</th><th class="j2">Sum</th><th class="j2">Ord</th>
+          <th class="j3">BB</th><th class="j3">LB</th><th class="j3">FT</th><th class="j3">Sum</th><th class="j3">Ord</th>
+          <th class="fin">MO</th><th class="fin">TMO</th><th class="fin">Rule</th><th class="fin">SO</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="place">1 Q</td><td>284</td><td class="skater">Addison Alexander-Farler</td>
+          <td class="j1">70</td><td class="j1">73</td><td class="j1">69</td><td class="j1 sum">212</td><td class="j1 ord">1</td>
+          <td class="j2">70</td><td class="j2">74</td><td class="j2">70</td><td class="j2 sum">214</td><td class="j2 ord">1</td>
+          <td class="j3">72</td><td class="j3">74</td><td class="j3">75</td><td class="j3 sum">221</td><td class="j3 ord">1</td>
+          <td class="fin">1</td><td class="fin">&ndash;</td><td class="fin">1</td><td class="fin">1</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="legend">
+    <b>Legend:</b> BB = Bounce Boogie (Req 1) &middot; LB = Luna Blues (Req 2) &middot; FT = Fiesta Tango Modified (Req 3) &middot;
+    Sum = judge's total points &middot; Ord = that judge's ordinal placement &middot; MO = Majority Ordinal &middot;
+    TMO = Total Majority Ordinal (used to break a tie, e.g. SouthWest 3rd/4th) &middot; Rule = rule applied &middot; SO = skate-off.
+  </div>
+
+</div>
+
+<footer>
+  Source: skating.styma.org &mdash; 2025&ndash;2026 614F Score Sheets &middot; Qualifiers (Q) only
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <div class="lightbox-inner">
+    <div class="lightbox-bar">
+      <span class="title" id="lightbox-title">Score Sheet</span>
+      <div style="display:flex;align-items:center;">
+        <div class="actions"><a id="lightbox-open" href="#" target="_blank" rel="noopener">Open in new tab &#8599;</a></div>
+        <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+      </div>
+    </div>
+    <div class="lightbox-img-wrap">
+      <img id="lightbox-img" src="" alt="Score sheet">
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var box = document.getElementById('lightbox');
+    var img = document.getElementById('lightbox-img');
+    var title = document.getElementById('lightbox-title');
+    var openLink = document.getElementById('lightbox-open');
+
+    function openBox(src, label) {
+      img.src = src;
+      openLink.href = src;
+      title.textContent = label || 'Score Sheet';
+      box.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeBox() {
+      box.classList.remove('open');
+      img.src = '';
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.links').forEach(function (links) {
+      var pngLink = links.querySelector('a[href$=".png"]');
+      if (!pngLink) return;
+      var card = links.closest('.card');
+      var heading = card ? card.querySelector('h2') : null;
+      var label = heading ? heading.textContent.trim() : 'Score Sheet';
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'expand';
+      btn.textContent = 'Expand image \u2922';
+      btn.addEventListener('click', function () { openBox(pngLink.href, label); });
+      links.insertBefore(btn, pngLink);
+    });
+
+    document.getElementById('lightbox-close').addEventListener('click', closeBox);
+    box.addEventListener('click', function (e) { if (e.target === box) closeBox(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBox(); });
+  })();
+</script>
+</body>
+</html>
